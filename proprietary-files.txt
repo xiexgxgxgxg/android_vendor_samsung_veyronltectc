@@ -8,7 +8,10 @@ lib/hw/audio.tms.default.so|51a6b84a3975da7eaa8350d8b8821cd48d640ccb
 lib/hw/audio.usb.default.so|b6f90ddf6039febab1e62be51b7d16c87170ff68
 lib/hw/audio_policy.default.so|2408390648b264a768e6203cddbab6c97b3091e4
 lib/hw/bluetooth.default.so|e4998138f1a9e16161930857de1fc39fdda40c9b
-lib/hw/camera.msm8996.so|bb41e33576360a122e0e7615bcfe6e366ed39f4e
+# camera.msm8996.so is patched after import by
+# device/samsung/veyronltectc/tools/patch_camera_metadata_abi.py
+# (android::CameraMetadata -> android::LegacyMetadata, 6.0.1 ABI).
+lib/hw/camera.msm8996.so|ef64dcb84de6f6063996a0b780ef37666f6d14b6
 lib/hw/copybit.msm8996.so|03b9a3d935abda7b59affa5ff72de8fe08cdc6f7
 lib/hw/fingerprint.default.so|5524b1fe6ac28f3018e434894de82111df752e66
 lib/hw/gatekeeper.mdfpp.so|de91caef9e7428de2cf0e00fe7f7e935716e9b4f
@@ -889,6 +892,10 @@ vendor/lib64/libbauthserver.so|34168241015ae593a3c21816ce61b252c4a12a26
 vendor/lib64/libbauthtzcommon.so|1f813edfe94477fa9bae9be7fb66aa7909462f54
 vendor/lib64/libegis_fp_normal_sensor_test.so|6c37eeb8a6acc604bc6a465854c1d79e67533fc6
 vendor/lib64/libsynaFpSensorTestNwd.so|fed6d2876df7ffdca1cc7e39702cfc88286cbab2
+vendor/lib/libbauthserver.so|2a99619e7eb395d0f09faeaa488db2e2b544d58a
+vendor/lib/libbauthtzcommon.so|55eb56af5833deed2fc120ae1dbdd2bf8635a32f
+vendor/lib/libegis_fp_normal_sensor_test.so|ee8df174c0a1e7bbc89be07c3364206cb809069e
+vendor/lib/libsynaFpSensorTestNwd.so|bf731c89f66bc886a874b8c0113ccd0607ccaf48
 vendor/lib64/libgps.utils.so|06fb77e17b471994eec93970f0464254e49bc020
 vendor/lib64/libloc_api_v02.so|6a87b39989aec2e684aef05a5c2a9462ebd14620
 vendor/lib64/libloc_core.so|5730a3d9c0ce219587f5bbe59ac32f9057eea3fa
