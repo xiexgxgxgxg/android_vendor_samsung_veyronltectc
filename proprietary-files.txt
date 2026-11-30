@@ -10,7 +10,13 @@ lib/hw/audio_policy.default.so|2408390648b264a768e6203cddbab6c97b3091e4
 lib/hw/bluetooth.default.so|e4998138f1a9e16161930857de1fc39fdda40c9b
 # camera.msm8996.so is patched after import by
 # device/samsung/veyronltectc/tools/patch_camera_metadata_abi.py
-# (android::CameraMetadata -> android::LegacyMetadata, 6.0.1 ABI).
+# (android::CameraMetadata -> android::LegacyMetadata, 6.0.1 ABI) and then by
+# device/samsung/veyronltectc/tools/patch_camera_hal_shims.sh, which adds the
+# two ABI shims (libcamparams_shim_sys.so, libcammetadata_legacy_sys.so) to its
+# DT_NEEDED list.  Under SELinux enforcing the camera provider's LD_PRELOAD of
+# the vendor shims does not take effect, so the HAL has to pull the system
+# shims in itself; without it the provider fails with
+# "cannot locate symbol _ZN7android16CameraParameters7PAF_OFFE".
 lib/hw/camera.msm8996.so|ef64dcb84de6f6063996a0b780ef37666f6d14b6
 lib/hw/copybit.msm8996.so|03b9a3d935abda7b59affa5ff72de8fe08cdc6f7
 lib/hw/fingerprint.default.so|5524b1fe6ac28f3018e434894de82111df752e66
@@ -976,7 +982,6 @@ lib/libuniplugin.so|ce6f718de0f2c5942ed69086c5e14abfccc0a896
 lib/libuniapi.so|d03b1cc40e65698270d35bc5342ac166553076fc
 lib/libsensorlistener.so|e835b32224fe978eca0846999371f9333d7c9438
 lib/libqomx_core.so|b7ffc0ed0012049aaa55d628c56e4e2cdb68116b
-vendor/usr/keylayout/veyronlte_3x4-keypad.kl|072785f5ccc29baa54746156120039d3560be24f
 vendor/bin/mm-qcamera-daemon|0755226d42a02a8c0aa58ed02674251cd4e4a08f
 lib/libmm-qcamera.so|5c39e330397f438c2dc7e846a427d2464c9321eb
 etc/firmware/msm8996_camera_veyron.xml|2f49b46c9128c0d5240616f6279dbfb7c03e9d04
