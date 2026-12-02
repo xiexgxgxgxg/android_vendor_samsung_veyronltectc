@@ -1043,7 +1043,7 @@ lib/libTsAccmFront.so|ef7481715f932acf1980a1607a1ccb2c16f1ab20
 vendor/bin/qmuxd|3c56468960bd7e714beed1b32ae0faed755d2f4f
 vendor/bin/netmgrd|969aedd401a42a6b9685484a1217508780b7f908
 vendor/lib64/libsec-ril.so|345b03503831d8e1b7d200c9110822dc1ced4d2e
-vendor/lib64/libprotobuf-cpp-full-2x.so|4d012c033a9dab50506d76b2467c2090d2c77cc8
+vendor/lib64/libprotobuf-2x.so|4d012c033a9dab50506d76b2467c2090d2c77cc8
 vendor/lib64/libsecril-client.so|0b44dd8198510a922c6fd64561935197bf26f950
 vendor/lib64/libomission_avoidance.so|d98a0a89d7718fb16cd3de4712d2e920c3dcbbd9
 vendor/lib64/libfactoryutil.so|11127a3f7867c9d3093562dc2c4fc137007592d7

@@ -1028,11 +1028,31 @@ PRODUCT_COPY_FILES += \
 # the QMUX and data daemons, a 2.x protobuf next to the stock libsec-ril, and
 # the netmgr QMI configuration files.  Keep them in the build so a clean flash
 # has a working radio stack.
+#
+# The 2.x protobuf is installed as libprotobuf-2x.so, not under its own SONAME:
+# /system/lib64 is searched before /vendor/lib64, so a NEEDED entry for
+# libprotobuf-cpp-full.so can only ever resolve to AOSP's 3.x build, which is
+# missing 18 of the symbols the stock blob imports.  libsec-ril.so's
+# DT_NEEDED string is therefore retargeted to the vendor-only name (same
+# length, edited in place - see tools/patch_rild_protobuf_needed.py).
+#
+# /vendor/lib64/libsec-ril.so MUST stay the stock 6.0.1 blob (md5
+# ad115bbc1733982c90dd97fe0ae23365, with only that DT_NEEDED string patched).
+# That blob answers RIL_REQUEST_GET_SIM_STATUS
+# with Samsung's 536-byte RIL_CardStatus_v6 (64-byte RIL_AppStatus records),
+# which is exactly what rildshim/ril_compat_shim.cpp repacks to AOSP's 408-byte
+# struct before libril sees it.  A libsec-ril built from a newer Samsung/AOSP
+# tree calls OnRequestComplete through the RIL_Env pointer instead of the
+# global RIL_onRequestComplete(), so the shim is bypassed, libril rejects the
+# card status ("getIccCardStatusResponse: Invalid response"), and the framework
+# reports CARDSTATE_ABSENT even though `ril.ICC_TYPE=4` proves the modem read
+# the card.  Symptom of a wrong blob: no "RILSHIM ... card status repacked"
+# line in logcat.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/proprietary/vendor/bin/qmuxd:$(TARGET_COPY_OUT_VENDOR)/bin/qmuxd \
     $(LOCAL_PATH)/proprietary/vendor/bin/netmgrd:$(TARGET_COPY_OUT_VENDOR)/bin/netmgrd \
     $(LOCAL_PATH)/proprietary/vendor/lib64/libsec-ril.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsec-ril.so \
-    $(LOCAL_PATH)/proprietary/vendor/lib64/libprotobuf-cpp-full-2x.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libprotobuf-cpp-full-2x.so \
+    $(LOCAL_PATH)/proprietary/vendor/lib64/libprotobuf-2x.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libprotobuf-2x.so \
     $(LOCAL_PATH)/proprietary/vendor/lib64/libsecril-client.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsecril-client.so \
     $(LOCAL_PATH)/proprietary/vendor/lib64/libomission_avoidance.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libomission_avoidance.so \
     $(LOCAL_PATH)/proprietary/vendor/lib64/libfactoryutil.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libfactoryutil.so \
